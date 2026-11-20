@@ -38,6 +38,18 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libets_fp_et5.so': blob_fixup()
+        # Skip the ET528 special case in send_swipe_event, which cancels
+        # every swipe along the side sensor
+        .sig_replace('1f 71 00 71 ?? ?? ?? 54 df 0e 00 71', '1f fd 03 71')
+        # Use the generic navigation thresholds instead of the ET528 ones,
+        # which turn swipe mode off
+        .sig_replace(
+            '00 00 00 00 00 00 00 00 1e 00 00 00 19 00 00 00 10 00 00 00 08 00 00 00 '
+            '0f 27 00 00 06 00 00 00 00 00 00 00 02 00 00 00 19 00 00 00 08 00 00 00',
+            '00 00 00 00 01 00 00 00 0f 00 00 00 06 00 00 00 10 00 00 00 08 00 00 00 '
+            '16 00 00 00 06 00 00 00 02 00 00 00 02 00 00 00 19 00 00 00 08 00 00 00',
+        ),
     'vendor/lib64/libmot_chi_desktop_helper.so': blob_fixup()
         .add_needed('libgui_buffer_shim_vendor.so'),
     (
