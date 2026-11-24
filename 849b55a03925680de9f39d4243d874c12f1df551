@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t you pick https://review.lineageos.org/c/LineageOS/android_device_motorola_sm6375-common/+/513655 instead and avoid using the NN paths entirely/automatically?",
       "revId": "849b55a03925680de9f39d4243d874c12f1df551",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8a5f3_8a7fe638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23878
+      },
+      "writtenOn": "2026-11-24T07:37:14Z",
+      "side": 1,
+      "message": "Stock uses NN here (and on sm6375 too, judging by pnangn): the stock\nHAL has Moto\u0027s CrystalTalk selection and maps NN devices to real Moto\ncalibrations (handset 318/315, speaker VoIP 304, speakerphone 301).\nWhat breaks is the source HAL picking NN devices stock never had:\nvoicecomm sends handset VoIP to HANDSET_DMIC_NN (no dmic-nn path, no\nACDB), and HANDSET_MIC_*_NN fall back to the default 186. This routes\nthose onto the Moto handset NN calibration instead of dropping NN in\ncommon.",
+      "parentUuid": "09c2174c_cefc0cf1",
+      "revId": "849b55a03925680de9f39d4243d874c12f1df551",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
